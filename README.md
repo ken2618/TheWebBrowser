@@ -58,6 +58,12 @@ Choose **Test pages** on the start page or use the flask button in the toolbar. 
 
 ## Verification
 
+For the full Linux run, install the virtual display tools below and run the acceptance command. It includes the native smoke test and runs all eight phases against the current implementation. Pending scenarios remain visible in the report. See the [acceptance guide](acceptance/README.md) for phase requirements, thresholds and the six-platform release check.
+
+```sh
+cargo run --locked -p browser-acceptance
+```
+
 The portable unit tests require only Rust and Cargo. The full workspace also requires the Linux development packages.
 
 ```sh

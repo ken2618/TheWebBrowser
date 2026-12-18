@@ -1,3 +1,5 @@
+mod driver;
+mod screen;
 use super::*;
 use std::io::{BufRead, BufReader, Write};
 use std::net::TcpListener;
@@ -53,12 +55,16 @@ fn server() -> String {
 #[test]
 #[ignore = "requires a graphical Linux session with WebKitGTK"]
 fn native_browser() {
+    if std::env::var("TWB_DRIVER").as_deref() == Ok("isolated-xvfb") {
+        return driver::serve();
+    }
     gtk::init().unwrap();
     let app = gtk::Application::builder()
         .application_id("org.thewebbrowser.Test")
         .flags(gio::ApplicationFlags::NON_UNIQUE)
         .build();
     app.register(None::<&gio::Cancellable>).unwrap();
+    validate_fixture(&app);
     let (window, shell) = Shell::build(&app);
     let view = shell.open(Some(HOME), None);
     window.present();
@@ -71,20 +77,6 @@ fn native_browser() {
     loaded(&shell, "Layout tests");
     assert_eq!(shell.ui.entry.text(), FIXTURES);
     assert!(shell.ui.back.is_sensitive());
-    assert_eq!(
-        script(&view, "document.querySelector('.ad-slot').offsetHeight"),
-        "88"
-    );
-    wait_for("delayed layout change", || {
-        script(&view, "Number(document.body.dataset.shift) > 0") == "true"
-    });
-    assert_eq!(
-        script(
-            &view,
-            "const t=document.querySelector('#target'); const x=t.getBoundingClientRect().x; t.dispatchEvent(new Event('pointerenter')); t.getBoundingClientRect().x > x"
-        ),
-        "true"
-    );
     script(&view, "document.querySelector('header a').click()");
     loaded(&shell, "Offline sample");
     assert_eq!(
@@ -161,4 +153,40 @@ fn native_browser() {
     assert!(!shell.ui.message.is_visible());
     window.lookup_action("close").unwrap().activate(None);
     assert!(shell.model.borrow().active().is_none());
+}
+
+fn validate_fixture(app: &gtk::Application) {
+    let window = ApplicationWindow::builder()
+        .application(app)
+        .default_width(960)
+        .default_height(760)
+        .build();
+    let view = WebView::builder()
+        .network_session(&NetworkSession::new_ephemeral())
+        .build();
+    window.set_child(Some(&view));
+    window.present();
+    let file = gio::File::for_path(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../fixtures/index.html"
+    ));
+    view.load_uri(&file.uri());
+    wait_for("unmodified WebKit fixture", || {
+        !view.is_loading() && view.title().as_deref() == Some("Layout tests")
+    });
+    assert_eq!(
+        script(&view, "document.querySelector('.ad-slot').offsetHeight"),
+        "88"
+    );
+    wait_for("unprotected layout shift", || {
+        script(&view, "Number(document.body.dataset.shift)>0") == "true"
+    });
+    assert_eq!(
+        script(
+            &view,
+            "const t=document.querySelector('#target');const start=t.getBoundingClientRect().x;t.dispatchEvent(new Event('pointerenter'));t.getBoundingClientRect().x>start"
+        ),
+        "true"
+    );
+    window.close();
 }

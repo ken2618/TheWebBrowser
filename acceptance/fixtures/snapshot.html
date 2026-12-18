@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rendered sample</title>
+<link rel="stylesheet" href="/article.css">
+<article>Offline sample</article>
+<img src="/color.svg" alt="local asset">
+<output id="stamp"></output>
+<script>
+document.querySelector("#stamp").textContent=crypto.getRandomValues(new Uint32Array(4)).join("-")
+document.querySelector("article").append(" · "+location.search)
+</script>

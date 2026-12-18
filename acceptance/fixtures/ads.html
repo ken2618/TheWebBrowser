@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ad inventory</title>
+<style>
+body{margin:0}
+#before,#after{height:40px}
+.ad-slot{height:100px;background:white}
+.advertisement{display:block;width:100%;height:100px;background:#f00}
+#editorial{height:61px}
+</style>
+<div id="before">Before</div>
+<div class="ad-slot" data-ad-slot="banner"><div class="advertisement">Advertisement</div></div>
+<div id="after">After</div>
+<article id="editorial" class="address" data-topic="adoption">An article about adoption</article>
+<script src="/ads/banner.js"></script>
+<script src="/editorial.js"></script>
+<script>
+window.attempts=0
+function insert(){
+    document.querySelector("#late")?.remove()
+    const item=document.createElement("aside")
+    item.className="advertisement"
+    item.id="late"
+    item.textContent="Advertisement"
+    document.body.append(item)
+    attempts++
+}
+setTimeout(insert,90)
+setTimeout(insert,280)
+</script>

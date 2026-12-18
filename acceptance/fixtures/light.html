@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Light surfaces</title>
+<style>
+html,body{background:white;color:black;margin:0}
+#ink{font:bold 48px/64px sans-serif}
+#insert{background:#fff;height:80px}
+iframe{display:block;border:none;width:240px;height:92px}
+img,video{display:inline-block;width:80px;height:80px}
+#dark{background:#181821;color:white;height:80px}
+</style>
+<div id="ink">Readable text</div>
+<div id="mount"></div>
+<iframe src="/frame"></iframe>
+<img src="/color.svg" alt="red"><video poster="/color.svg"></video>
+<div id="dark"></div>
+<script>
+setTimeout(()=>{
+    const panel=document.createElement("section")
+    panel.id="insert"
+    document.querySelector("#mount").append(panel)
+},120)
+</script>

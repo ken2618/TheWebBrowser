@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pointer hazards</title>
+<style>
+body{margin:0}
+button{width:160px;height:50px}
+#box{position:relative;margin:64px 0 0 64px;height:70px}
+#target,#other{position:absolute;left:0;top:0}
+#target{background:#6556bc;color:white}
+#other{background:#d63e44}
+#normal{margin-left:64px}
+#font{font:24px monospace}
+#box.font #target{left:auto;position:relative}
+</style>
+<div id="space"></div>
+<div id="box"><button id="other">Other</button><span id="font"></span><button id="target">Intended</button></div>
+<button id="normal">Show details</button><output id="details" hidden>Shown</output>
+<script>
+const box=document.querySelector("#box")
+const intended=document.querySelector("#target")
+const other=document.querySelector("#other")
+const scenario=location.search.slice(1)
+window.events=[]
+window.attempted=false
+for(const button of document.querySelectorAll("button")){
+    button.addEventListener("click",e=>{
+        events.push([button.id,e.isTrusted])
+        if(button.id==="normal") document.querySelector("#details").hidden=false
+    })
+}
+function change(){
+    attempted=true
+    if(scenario==="overlay") other.style.zIndex="10"
+    else if(scenario==="insert") document.querySelector("#space").style.height="90px"
+    else if(scenario==="font") document.querySelector("#font").style.fontFamily="serif"
+    else intended.style.transform="translateX(200px)"
+}
+if(scenario==="font"){
+    box.className="font"
+    document.querySelector("#font").textContent="iiiiiiiiiiiiiiiiii"
+}
+if(scenario==="hover" || scenario==="overlay") intended.addEventListener("pointerenter",change,{once:true})
+if(scenario==="down") intended.addEventListener("pointerdown",change,{once:true})
+</script>

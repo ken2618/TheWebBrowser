@@ -1,5 +1,5 @@
 [workspace]
-members = ["core", "linux"]
+members = ["core", "linux", "acceptance"]
 resolver = "2"
 
 [workspace.package]
