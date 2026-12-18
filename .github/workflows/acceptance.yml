@@ -1,0 +1,63 @@
+name: Browser checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      through:
+        description: Require every Linux expectation up to this phase
+        default: '1'
+        type: choice
+        options: ['1', '2', '3', '4', '5', '6', '7', '8']
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup default stable
+      - run: cargo test --locked -p browser-core -p browser-acceptance
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup default stable
+      - run: rustup component add rustfmt clippy
+      - name: Install Linux browser dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev xvfb xauth dbus-daemon
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Run Linux regression and acceptance checks
+        env:
+          PHASE: ${{ inputs.through || '1' }}
+        run: cargo run --locked -p browser-acceptance -- --through "$PHASE"
+      - name: Save Linux results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-acceptance
+          path: target/acceptance/linux.json
+          if-no-files-found: warn
