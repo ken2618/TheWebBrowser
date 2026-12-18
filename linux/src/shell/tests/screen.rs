@@ -43,7 +43,9 @@ impl Screen {
         assert_eq!(reply.data.len(), width as usize * height as usize * 4);
         reply
             .data
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .map(|p| [p[2], p[1], p[0]])
             .collect()
     }
