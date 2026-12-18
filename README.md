@@ -91,3 +91,7 @@ xvfb-run -a dbus-run-session -- cargo test --locked -p thewebbrowser -- --ignore
 The portable core owns address parsing, tab identity and selection, navigation commands and per-tab load state. It has no GTK or WebKit dependency. The Linux shell owns window controls and one WebKit view per tab. Its renderer adapter translates commands into WebKit calls and returns events tagged with tab IDs. WebKit maintains actual history entries, including script and redirect navigations.
 
 This is an early development browser. Keep the system WebKitGTK runtime updated and its sandbox enabled. Universal page darkening, ad filtering and space reclamation, rendered-page snapshots, layout locking, the green stability indicator and other platform shells remain future work.
+
+## License
+
+TheWebBrowser is available under the [MIT License](LICENSE). Copyright © 2026 Ken.
