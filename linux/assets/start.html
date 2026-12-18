@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New tab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171932 url(landscape.svg) center center/cover no-repeat;color:#fff;font:16px system-ui,sans-serif}
+main{width:min(90vw,620px);text-align:center;padding:36px 0 12vh}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.055em;display:flex;align-items:center;justify-content:center;gap:.34em;margin:0 0 32px;font-weight:650;text-shadow:0 2px 16px #130f3b40}
+h1 svg{width:1.45em;height:1.18em}
+form{background:#fafaff;display:flex;align-items:center;padding:7px 8px 7px 20px;border-radius:32px;gap:14px;box-shadow:0 8px 40px #10112538;color:#625e79}
+form:focus-within{outline:3px solid #b8b8ff;outline-offset:3px}
+input,button{border:0;background:none;font:inherit;color:#23203a}
+input{min-width:0;flex:1;outline:none;line-height:36px}
+input::placeholder{color:#706c85}
+button{display:grid;place-items:center;background:#5343a7;color:white;cursor:pointer;border-radius:50%;width:42px;height:42px}
+button:hover{background:#433292}
+nav{margin:30px auto 0;display:flex;gap:clamp(2px,2vw,24px);justify-content:center}
+a{display:flex;flex-direction:column;align-items:center;gap:9px;color:inherit;text-decoration:none;font-weight:550;font-size:13px;min-width:72px;text-shadow:0 1px 6px #140e36}
+i{display:grid;place-items:center;background:#181934aa;border:1px solid #ffffff42;width:52px;height:52px;border-radius:17px;box-shadow:0 5px 16px #15163033;font:normal 33px Georgia,serif}
+a:hover i,a:focus-visible i{background:#423768;border-color:#fff}
+@media(max-width:440px){main{width:96vw}a{font-size:12px;min-width:65px}form{gap:6px;padding-left:12px}input{font-size:14px}}
+</style>
+<main>
+<h1><svg viewBox="0 0 76 58" aria-hidden="true"><path fill="#e5ddff" d="M0 50 25 6l10 17-6 10-4-7-14 24z"/><path fill="#b4c6ff" d="m19 50 28-48 28 48H41l6-10h11L47 21 30 50z"/><circle cx="65" cy="9" r="6" fill="#ffccab"/></svg>TheWebBrowser</h1>
+<form role="search" action="https://duckduckgo.com/" method="get">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" name="q" placeholder="Search DuckDuckGo" aria-label="Search DuckDuckGo" required autocomplete="off">
+<button aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<nav aria-label="Shortcuts">
+<a href="https://www.wikipedia.org/"><i aria-hidden="true">W</i>Wikipedia</a>
+<a href="https://github.com/"><i aria-hidden="true"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.09-.73.09-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.11 3.18a4.65 4.65 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.38.82 1.11.82 2.24v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg></i>GitHub</a>
+<a href="https://developer.mozilla.org/"><i aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#a7dfff" stroke-width="2.4"><path d="M2 22 9 3v19l8-19v19m3 0h9"/></svg></i>MDN</a>
+<a href="browser://fixtures/"><i aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#ffcfb9" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg></i>Test pages</a>
+</nav>
+</main>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7b78ac"/><stop offset="1" stop-color="#ffb599"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h720v210H0z"/>
+<circle fill="#ffdfbc" cx="474" cy="103" r="58"/>
+<path fill="#635586" d="m0 28 120 90 43-17 129 62 164-41 36 17 123-87 105 40v118H0z"/>
+<path fill="#292948" d="M0 66 90 145 162 122 310 186 490 147 519 162 720 84V210H0Z"/>
+</svg>

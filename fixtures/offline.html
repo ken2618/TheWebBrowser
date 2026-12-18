@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline sample</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><span>Local test pages</span><a href="index.html">← Layout tests</a></header>
+<h1>Offline sample</h1>
+<p>Compare the image, styling, timestamp and count before and after a reload.</p>
+<article>
+<img src="sunrise.svg" width="720" alt="Sunrise over the mountains">
+<h2>First light</h2>
+<p id="rendered">Waiting for JavaScript</p>
+<button id="add">Add a sighting</button> <output id="count">0 sightings</output>
+</article>
+</main>
+<script>
+const rendered = document.querySelector("#rendered")
+rendered.textContent = "Rendered at " + new Date().toISOString()
+let count = 0
+document.querySelector("#add").addEventListener("click", () => {
+    count++
+    document.querySelector("#count").value = count + (count === 1 ? " sighting" : " sightings")
+})
+</script>
+</html>

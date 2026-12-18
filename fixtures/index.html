@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout tests</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="scenarios.js"></script>
+<main>
+<header><span>Local test pages</span><a href="offline.html">Offline sample →</a></header>
+<h1>Layout tests</h1>
+<p>These examples deliberately leave gaps and move controls. All resources are local.</p>
+<section>
+<h2>Reserved ad space</h2>
+<p>The striped slot reserves 88 pixels. Hiding only its contents leaves a gap.</p>
+<div class="ad-slot" data-ad-slot="demo"><aside class="advertisement">Sample advertisement</aside></div>
+<div id="after-ad">Content immediately after the slot</div>
+</section>
+<section>
+<h2>Late content</h2>
+<p>A banner appears after the page loads and pushes the button down. Replay to reset.</p>
+<div id="banner" hidden>Late banner inserted</div>
+<button id="replay">Replay delay</button> <output id="delay">Waiting for JavaScript</output>
+</section>
+<section>
+<h2>Moving target</h2>
+<p>Point at the purple button. It slides away and exposes another button. Both clicks are harmless.</p>
+<div class="stage">
+<button id="under">Underneath</button>
+<button id="target">Point here</button>
+</div>
+<output id="result">No clicks recorded</output>
+</section>
+</main>
+</html>

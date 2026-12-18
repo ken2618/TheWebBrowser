@@ -1,0 +1,10 @@
+[package]
+name = "thewebbrowser"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+browser-core = { path = "../core" }
+gtk = { package = "gtk4", version = "0.10", features = ["v4_8"] }
+webkit6 = "0.5"
