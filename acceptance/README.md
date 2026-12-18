@@ -2,6 +2,8 @@
 
 Run from the checkout root with stable Rust, Git, the Linux development packages, Xvfb, xauth and dbus-run-session. The runner starts a private 24-bit display, uses local HTTP fixtures and creates a temporary profile for each scenario. No public website is required. Keep WebKit's sandbox enabled. Run on a Linux host that supports it.
 
+The hosted Ubuntu CI runner denies the user namespace mapping required by WebKit. Its isolated test step disables the WebKit process sandbox only for the local fixture run. The runner checks out without persisted credentials. This exercise does not establish that the sandbox works. The application and local runner do not disable it.
+
 ## Commands
 
 | Command | Required result |

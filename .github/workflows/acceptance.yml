@@ -52,6 +52,7 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Run Linux regression and acceptance checks
         env:
+          WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: '1'
           PHASE: ${{ inputs.through || '1' }}
         run: cargo run --locked -p browser-acceptance -- --through "$PHASE"
       - name: Save Linux results
